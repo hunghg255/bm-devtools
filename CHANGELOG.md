@@ -1,4 +1,4 @@
-## 1.0.0-alpha.0 (bm-devtools)
+## 0.1.0 (18 Dec 2026)
 
 Rewrite of the eruda 3.4.3 fork.
 
