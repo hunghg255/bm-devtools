@@ -8,7 +8,6 @@
     "dist",
     "CHANGELOG.md",
     "pnpm-lock.yaml",
-    ".github/FUNDING.yml",
     "docs/.vitepress/cache",
     "docs/.vitepress/dist"
   ]
