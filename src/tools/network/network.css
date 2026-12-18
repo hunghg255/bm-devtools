@@ -1,0 +1,29 @@
+.bmd-net-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.bmd-net-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-family: var(--bmd-mono);
+  font-weight: 500;
+}
+
+.bmd-net-img {
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: repeating-conic-gradient(var(--bmd-surface-2) 0% 25%, transparent 0% 50%) 50% / 16px 16px;
+}
+
+.bmd-net-img img {
+  max-width: 100%;
+  max-height: 320px;
+}
+
+.bmd-row-pending td {
+  color: var(--bmd-muted);
+}

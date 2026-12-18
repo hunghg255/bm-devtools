@@ -1,0 +1,140 @@
+.bmd-logs {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  font-family: var(--bmd-mono);
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.bmd-log {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 3px 10px 3px calc(6px + var(--depth, 0) * 16px);
+  border-bottom: 1px solid var(--bmd-border);
+  /* off-screen lines skip layout & paint */
+  content-visibility: auto;
+  contain-intrinsic-size: auto 25px;
+}
+
+.bmd-log-icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 14px;
+  height: 18px;
+}
+
+.bmd-log-body {
+  flex: 1;
+  min-width: 0;
+  white-space: pre-wrap;
+  word-break: break-word;
+  user-select: text;
+}
+
+.bmd-log-warn {
+  background: var(--bmd-warn-bg);
+  color: var(--bmd-warn);
+  border-color: color-mix(in srgb, var(--bmd-warn) 22%, transparent);
+}
+
+.bmd-log-error {
+  background: var(--bmd-error-bg);
+  color: var(--bmd-error);
+  border-color: color-mix(in srgb, var(--bmd-error) 22%, transparent);
+}
+
+.bmd-log-debug {
+  color: var(--bmd-muted);
+}
+
+.bmd-log-input .bmd-log-icon,
+.bmd-log-output .bmd-log-icon {
+  color: var(--bmd-faint);
+}
+
+.bmd-log-input .bmd-log-icon {
+  color: var(--bmd-accent);
+}
+
+.bmd-log-count {
+  flex-shrink: 0;
+  min-width: 18px;
+  height: 16px;
+  margin-top: 1px;
+  padding: 0 5px;
+  border-radius: 99px;
+  background: var(--bmd-accent-soft);
+  color: var(--bmd-accent);
+  font-size: 10px;
+  line-height: 16px;
+  text-align: center;
+}
+
+.bmd-log-group {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.bmd-log-table {
+  margin: 2px 0;
+  border-collapse: collapse;
+  white-space: nowrap;
+}
+
+.bmd-log-table th,
+.bmd-log-table td {
+  padding: 1px 8px;
+  border: 1px solid var(--bmd-border);
+  text-align: left;
+}
+
+.bmd-log-table th {
+  background: var(--bmd-surface);
+  font-weight: 600;
+}
+
+.bmd-prompt {
+  display: flex;
+  align-items: flex-start;
+  gap: 4px;
+  flex-shrink: 0;
+  padding: 6px 6px 6px 8px;
+  border-top: 1px solid var(--bmd-border);
+}
+
+.bmd-prompt:focus-within {
+  background: var(--bmd-surface);
+}
+
+.bmd-prompt-caret {
+  display: grid;
+  place-items: center;
+  height: 24px;
+  color: var(--bmd-accent);
+}
+
+.bmd-prompt-input {
+  flex: 1;
+  min-height: 24px;
+  max-height: 160px;
+  padding: 3px 0;
+  border: 0;
+  outline: 0 !important;
+  resize: none;
+  background: transparent;
+  font-family: var(--bmd-mono) !important;
+  font-size: 12px !important;
+  line-height: 18px;
+}
+
+.bmd-prompt-input::placeholder {
+  color: var(--bmd-faint);
+}
+
+.bmd-prompt-run {
+  width: 24px;
+  height: 24px;
+}

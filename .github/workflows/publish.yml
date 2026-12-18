@@ -1,0 +1,55 @@
+name: Release
+
+# Push a tag to publish:  git tag v1.0.0 && git push origin v1.0.0
+# The tag must match package.json "version". Pre-releases (1.0.0-beta.1) go to the "next" dist-tag.
+# Needs the repository secret NPM_TOKEN (npm automation / granular token with publish rights).
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+          registry-url: 'https://registry.npmjs.org'
+      - run: pnpm install --frozen-lockfile
+
+      - name: Check tag matches package.json
+        id: meta
+        run: |
+          version=$(node -p "require('./package.json').version")
+          if [ "${GITHUB_REF_NAME#v}" != "$version" ]; then
+            echo "::error::tag $GITHUB_REF_NAME does not match package.json version $version"
+            exit 1
+          fi
+          case "$version" in
+            *-*) echo "dist_tag=next" >> "$GITHUB_OUTPUT"; echo "prerelease=true" >> "$GITHUB_OUTPUT" ;;
+            *) echo "dist_tag=latest" >> "$GITHUB_OUTPUT"; echo "prerelease=false" >> "$GITHUB_OUTPUT" ;;
+          esac
+
+      - run: pnpm run check
+
+      - name: Publish to npm
+        run: pnpm publish --no-git-checks --access public --tag ${{ steps.meta.outputs.dist_tag }}
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+
+      - name: GitHub release
+        run: |
+          gh release create "$GITHUB_REF_NAME" --verify-tag --generate-notes \
+            $([ "${{ steps.meta.outputs.prerelease }}" = "true" ] && echo --prerelease)
+        env:
+          GH_TOKEN: ${{ github.token }}

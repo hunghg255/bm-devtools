@@ -1,0 +1,8 @@
+node_modules/
+dist/
+coverage/
+playground-dist/
+.idea/
+*.log
+docs/.vitepress/cache/
+docs/.vitepress/dist/

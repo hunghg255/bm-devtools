@@ -1,0 +1,28 @@
+.bmd-st-edit {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 0 12px;
+}
+
+.bmd-st-editor {
+  min-height: 120px;
+  padding: 8px 10px;
+  border: 1px solid var(--bmd-border);
+  border-radius: 8px;
+  background: var(--bmd-surface);
+  font-family: var(--bmd-mono) !important;
+  font-size: 12px !important;
+  resize: vertical;
+}
+
+.bmd-st-editor:focus {
+  outline: 0;
+  border-color: var(--bmd-accent);
+  box-shadow: 0 0 0 3px var(--bmd-ring);
+}
+
+.bmd-st-edit-actions {
+  display: flex;
+  justify-content: flex-end;
+}

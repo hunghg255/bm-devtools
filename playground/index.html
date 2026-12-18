@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>bm-devtools playground</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        font-family: system-ui, sans-serif;
+      }
+      body {
+        margin: 0;
+        padding: 32px;
+        max-width: 960px;
+      }
+      h1 {
+        margin: 0 0 4px;
+        font-size: 22px;
+      }
+      p {
+        color: #6b7280;
+        margin: 0 0 20px;
+      }
+      .grid {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 20px;
+      }
+      button {
+        padding: 8px 14px;
+        border: 1px solid #d4d4d8;
+        border-radius: 8px;
+        background: Canvas;
+        cursor: pointer;
+        font: inherit;
+      }
+      button:hover {
+        border-color: #2563eb;
+      }
+      .card {
+        padding: 16px;
+        border: 1px solid #e4e4e7;
+        border-radius: 12px;
+        margin-bottom: 16px;
+      }
+      .card.highlight {
+        background: rgba(37, 99, 235, 0.06);
+        border-color: rgba(37, 99, 235, 0.4);
+      }
+      #embed {
+        height: 420px;
+        border: 1px solid #e4e4e7;
+        border-radius: 12px;
+        overflow: hidden;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>bm-devtools</h1>
+    <p>Mode: <b id="mode"></b> — <a href="?">overlay</a> · <a href="?inline">inline (embedded below)</a></p>
+
+    <div class="grid">
+      <button id="log">console.log</button>
+      <button id="warn">console.warn</button>
+      <button id="error">console.error</button>
+      <button id="throw">throw Error</button>
+      <button id="reject">unhandled rejection</button>
+      <button id="table">console.table</button>
+      <button id="fetch">fetch JSON</button>
+      <button id="fetch404">fetch 404</button>
+      <button id="xhr">XHR POST</button>
+      <button id="storage">write storage</button>
+      <button id="cookie">set cookie</button>
+    </div>
+
+    <div class="card highlight" id="target" data-role="demo">
+      <strong>Inspect me</strong> — use the Elements tool's picker.
+      <button id="clicker">button with listener</button>
+    </div>
+
+    <div id="embed" hidden></div>
+
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>
