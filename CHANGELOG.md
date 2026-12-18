@@ -1,3 +1,7 @@
+## 0.1.1 (18 Dec 2026)
+
+* fix(elements): short element labels on utility-class (Tailwind) pages — at most 2 classes + "…", 60 chars — in the highlight tooltip, breadcrumbs and console previews
+
 ## 0.1.0 (18 Dec 2026)
 
 Rewrite of the eruda 3.4.3 fork.

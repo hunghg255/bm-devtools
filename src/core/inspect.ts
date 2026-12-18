@@ -6,6 +6,8 @@ export type NodeHandler = (node: Node) => void
 const MAX_STR = 10_000
 const MAX_ITEMS = 500
 const PREVIEW_PROPS = 5
+/** classes shown in an element label (`div.card.highlight…`) */
+const MAX_CLASSES = 2
 
 export const isPrimitive = (v: unknown): boolean =>
   v === null || (typeof v !== 'object' && typeof v !== 'function')
@@ -45,11 +47,12 @@ function ctorName(v: object): string {
 
 export function nodeLabel(n: Node): string {
   if (n instanceof Element) {
-    const cls =
-      typeof n.className === 'string' && n.className.trim()
-        ? `.${n.className.trim().split(/\s+/).join('.')}`
-        : ''
-    return `${n.tagName.toLowerCase()}${n.id ? `#${n.id}` : ''}${cls}`
+    // utility-class pages (Tailwind…) put dozens of classes on one element — keep the label short
+    const list = typeof n.className === 'string' ? n.className.trim().split(/\s+/).filter(Boolean) : []
+    const cls = list.length
+      ? `.${list.slice(0, MAX_CLASSES).join('.')}${list.length > MAX_CLASSES ? '…' : ''}`
+      : ''
+    return cut(`${n.tagName.toLowerCase()}${n.id ? `#${n.id}` : ''}${cls}`, 60)
   }
   if (n instanceof Text) return `"${cut(n.data, 40)}"`
   return n.nodeName.toLowerCase()

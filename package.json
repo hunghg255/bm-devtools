@@ -1,6 +1,6 @@
 {
   "name": "bm-devtools",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "In-page DevTools (console, elements, network, storage) — tiny, dependency-free, embeddable anywhere.",
   "keywords": [
     "console",
